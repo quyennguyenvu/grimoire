@@ -277,6 +277,13 @@ Create `~/.claude/CLAUDE.md` if it doesn't exist, then merge in the sections you
 - Prefer the project's fast test target for feedback; run full matrices alone with explicit `-parallel` and `-timeout` limits.
 - Never delete my caches (`go clean -cache`, the Go module cache, npm/pnpm stores) to get a cold measurement; ask first.
 
+## Plan execution
+
+- **One service: execute inline, and don't ask.** When a plan touches a single service or repo, run it in the main session (`superpowers:executing-plans`) instead of offering the subagent option. Its tasks build on each other and share files, so a fresh subagent per task re-reads the same code and redoes or undoes the previous one's work, and `superpowers:subagent-driven-development` needs a commit per task, which my commit rule forbids. Subagents stay fine for read-only work (exploration, review).
+- **Several services: one agent per service.** When a feature spans services, first settle the contract between them (API, proto, event schema, shared types) in the spec, and write the plan with one self-contained section per service. Then dispatch one agent per service in a single message. Each agent gets the contract and its own section, owns that service's directory, edits nothing outside it, and works through its tasks in order.
+- **Only the main session changes the contract.** An agent that needs the contract changed stops and reports instead of working around it; the main session updates the contract, then tells every affected agent.
+- **Agents write, the main session verifies.** Service agents never commit and never run builds, tests, or linters (see Machine resources). When they return, verify each service from the main session, one at a time, and send failures back to the agent that owns that service.
+
 ## graphify
 
 - **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge
