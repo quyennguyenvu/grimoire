@@ -19,16 +19,17 @@ Create and manage customer orders over gRPC. Every RPC shares the proto package,
   - [GetOrder](#getorder)
   - [ListOrders](#listorders)
   - [CancelOrder](#cancelorder)
+- [Deprecated](#deprecated)
 
 ## Orientation
 
-**Fundamentals** describes everything the RPCs share: the proto package, servers, authentication, conventions, shared enums, and the status-code model. Each RPC then has its own section under **RPCs**, with its own status:
+**Fundamentals** describes everything the RPCs share: the proto package, servers, authentication, conventions, shared enums, and the status-code model. Each RPC then has its own section under **RPCs**, marked as new or updated:
 
-| Status        | Meaning                                      |
-| ------------- | -------------------------------------------- |
-| 🟡 Draft      | Work in progress; may change without notice. |
-| 🟢 Stable     | Safe to build against.                       |
-| 🔴 Deprecated | Avoid; scheduled for removal.                |
+| Change        | Meaning                                                     |
+| ------------- | ----------------------------------------------------------- |
+| 🟢 New        | New RPC; nothing existed before.                            |
+| 🟡 Updated    | Existing RPC, changed; the line under it says what changed. |
+| 🔴 Deprecated | Being retired; listed under **Deprecated**.                 |
 
 ## Fundamentals
 
@@ -121,7 +122,7 @@ RPCs fail with a canonical gRPC status code; structured details follow `google.r
 
 ### CreateOrder
 
-**Status:** 🟢 Stable
+**Change:** 🟢 New
 
 Creates a new order in the `PENDING` state.
 
@@ -190,7 +191,7 @@ grpcurl -H "authorization: Bearer <token>" \
 
 ### GetOrder
 
-**Status:** 🟢 Stable
+**Change:** 🟢 New
 
 Fetches a single order by ID.
 
@@ -237,7 +238,7 @@ grpcurl -H "authorization: Bearer <token>" \
 
 ### ListOrders
 
-**Status:** 🟡 Draft
+**Change:** 🟡 Updated — added the optional `status` filter to the request.
 
 Streams orders matching a filter, newest first.
 
@@ -282,7 +283,7 @@ grpcurl -H "authorization: Bearer <token>" \
 
 ### CancelOrder
 
-**Status:** 🟢 Stable
+**Change:** 🟢 New
 
 Cancels a `PENDING` order. Idempotent — cancelling a cancelled order returns the same result.
 
@@ -326,3 +327,9 @@ grpcurl -H "authorization: Bearer <token>" \
   orders.example.com:443 \
   example.orders.v1.OrderService/CancelOrder
 ```
+
+## Deprecated
+
+| RPC            | Replacement  | Removal    | Notes                                  |
+| -------------- | ------------ | ---------- | -------------------------------------- |
+| `SearchOrders` | `ListOrders` | 2027-06-30 | Use the `status` filter on ListOrders. |

@@ -6,13 +6,12 @@ Liveness and readiness probe for the orders platform. Load balancers and Kuberne
 
 ## Orientation
 
-**Fundamentals** describes everything the RPCs share: the proto package, servers, authentication, conventions, shared enums, and the status-code model. Each RPC then has its own section under **RPCs**, with its own status:
+**Fundamentals** describes everything the RPCs share: the proto package, servers, authentication, conventions, shared enums, and the status-code model. Each RPC then has its own section under **RPCs**, marked as new or updated:
 
-| Status        | Meaning                                      |
-| ------------- | -------------------------------------------- |
-| 🟡 Draft      | Work in progress; may change without notice. |
-| 🟢 Stable     | Safe to build against.                       |
-| 🔴 Deprecated | Avoid; scheduled for removal.                |
+| Change     | Meaning                                                     |
+| ---------- | ----------------------------------------------------------- |
+| 🟢 New     | New RPC; nothing existed before.                            |
+| 🟡 Updated | Existing RPC, changed; the line under it says what changed. |
 
 ## Fundamentals
 
@@ -72,7 +71,7 @@ RPCs fail with a canonical gRPC status code:
 
 ### Check
 
-**Status:** 🟢 Stable
+**Change:** 🟢 New
 
 Reports whether the named service is currently serving.
 

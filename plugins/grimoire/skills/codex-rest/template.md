@@ -16,16 +16,17 @@
   - [Errors](#errors)
 - [Endpoints](#endpoints)
   - [Create order](#create-order)
+- [Deprecated](#deprecated)
 
 ## Orientation
 
-**Fundamentals** describes everything the endpoints share: base URLs, authentication, conventions, the response envelope, shared enums, and the error model. Each endpoint then has its own section under **Endpoints**, with its own status:
+**Fundamentals** describes everything the endpoints share: base URLs, authentication, conventions, the response envelope, shared enums, and the error model. Each endpoint then has its own section under **Endpoints**, marked as new or updated:
 
-| Status        | Meaning                                      |
-| ------------- | -------------------------------------------- |
-| 🟡 Draft      | Work in progress; may change without notice. |
-| 🟢 Stable     | Safe to build against.                       |
-| 🔴 Deprecated | Avoid; scheduled for removal.                |
+| Change        | Meaning                                                          |
+| ------------- | ---------------------------------------------------------------- |
+| 🟢 New        | New endpoint; nothing existed before.                            |
+| 🟡 Updated    | Existing endpoint, changed; the line under it says what changed. |
+| 🔴 Deprecated | Being retired; listed under **Deprecated**.                      |
 
 ## Fundamentals
 
@@ -107,7 +108,7 @@ Every error returns this envelope with the matching HTTP status:
 
 ### Create order
 
-**Status:** 🟢 Stable
+**Change:** <🟢 New, or 🟡 Updated — one line: what changed (e.g. "added `note` to the request body; `currency` now optional")>
 
 <One line: what this endpoint does.>
 
@@ -182,3 +183,11 @@ curl -X POST https://api.example.com/v1/orders \
 | ------ | ----------------- | ----------------------------------- |
 | 400    | `invalid_request` | `amount` ≤ 0 or unknown `currency`. |
 | 409    | `conflict`        | Duplicate `Idempotency-Key`.        |
+
+## Deprecated
+
+<Optional — omit if nothing is deprecated. Endpoints being retired get a row here, not a full section.>
+
+| Endpoint             | Replacement   | Removal      | Notes            |
+| -------------------- | ------------- | ------------ | ---------------- |
+| `GET /orders/search` | `GET /orders` | <YYYY-MM-DD> | <migration note> |

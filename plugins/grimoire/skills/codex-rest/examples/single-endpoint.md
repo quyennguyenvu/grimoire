@@ -6,13 +6,12 @@ Returns the profile of the authenticated user. Web and mobile clients call it to
 
 ## Orientation
 
-**Fundamentals** describes everything the endpoints share: base URLs, authentication, conventions, and the error model. Each endpoint then has its own section under **Endpoints**, with its own status:
+**Fundamentals** describes everything the endpoints share: base URLs, authentication, conventions, and the error model. Each endpoint then has its own section under **Endpoints**, marked as new or updated:
 
-| Status        | Meaning                                      |
-| ------------- | -------------------------------------------- |
-| 🟡 Draft      | Work in progress; may change without notice. |
-| 🟢 Stable     | Safe to build against.                       |
-| 🔴 Deprecated | Avoid; scheduled for removal.                |
+| Change     | Meaning                                                          |
+| ---------- | ---------------------------------------------------------------- |
+| 🟢 New     | New endpoint; nothing existed before.                            |
+| 🟡 Updated | Existing endpoint, changed; the line under it says what changed. |
 
 ## Fundamentals
 
@@ -60,7 +59,7 @@ Every error returns this envelope with the matching HTTP status:
 
 ### Get current user
 
-**Status:** 🟢 Stable
+**Change:** 🟢 New
 
 Returns the authenticated user's profile.
 

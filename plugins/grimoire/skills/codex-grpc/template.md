@@ -16,16 +16,17 @@
   - [Errors](#errors)
 - [RPCs](#rpcs)
   - [CreateOrder](#createorder)
+- [Deprecated](#deprecated)
 
 ## Orientation
 
-**Fundamentals** describes everything the RPCs share: the proto package, servers, authentication, conventions, shared enums, and the status-code model. Each RPC then has its own section under **RPCs**, with its own status:
+**Fundamentals** describes everything the RPCs share: the proto package, servers, authentication, conventions, shared enums, and the status-code model. Each RPC then has its own section under **RPCs**, marked as new or updated:
 
-| Status        | Meaning                                      |
-| ------------- | -------------------------------------------- |
-| 🟡 Draft      | Work in progress; may change without notice. |
-| 🟢 Stable     | Safe to build against.                       |
-| 🔴 Deprecated | Avoid; scheduled for removal.                |
+| Change        | Meaning                                                     |
+| ------------- | ----------------------------------------------------------- |
+| 🟢 New        | New RPC; nothing existed before.                            |
+| 🟡 Updated    | Existing RPC, changed; the line under it says what changed. |
+| 🔴 Deprecated | Being retired; listed under **Deprecated**.                 |
 
 ## Fundamentals
 
@@ -124,7 +125,7 @@ RPCs fail with a canonical gRPC status code; structured details follow `google.r
 
 ### CreateOrder
 
-**Status:** 🟢 Stable
+**Change:** <🟢 New, or 🟡 Updated — one line: what changed (e.g. "added `note` to the request; `currency` now optional")>
 
 <One line: what this RPC does.>
 
@@ -187,3 +188,11 @@ grpcurl -H "authorization: Bearer <token>" \
 ```
 
 **Notes:** <deadlines, retries, idempotency, or streaming behavior, if any.>
+
+## Deprecated
+
+<Optional — omit if nothing is deprecated. RPCs being retired get a row here, not a full section.>
+
+| RPC            | Replacement  | Removal      | Notes            |
+| -------------- | ------------ | ------------ | ---------------- |
+| `SearchOrders` | `ListOrders` | <YYYY-MM-DD> | <migration note> |
