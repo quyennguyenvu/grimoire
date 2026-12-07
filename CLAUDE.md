@@ -18,10 +18,11 @@ grimoire/
         │   └── plugin.json         # plugin manifest (name, version, author)
         ├── agents/                 # subagent definitions (one .md per agent)
         ├── commands/               # slash commands (one .md per command)
+        ├── hooks/                  # hooks.json + scripts (augur skill router)
         └── skills/                 # response-mode skills (skills/<name>/SKILL.md)
 ```
 
-Components are auto-discovered from the conventional `agents/`, `commands/`, and `skills/` subdirectories **inside the plugin**. Add new plugins under `plugins/<plugin>/` and register them in `marketplace.json`.
+Components are auto-discovered from the conventional `agents/`, `commands/`, `skills/`, and `hooks/hooks.json` locations **inside the plugin**. Add new plugins under `plugins/<plugin>/` and register them in `marketplace.json`.
 
 ## Authoring conventions
 

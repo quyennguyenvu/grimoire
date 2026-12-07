@@ -11,6 +11,7 @@ Everything ships as a single plugin, **`grimoire`**, installable straight from G
 
 - [What's inside](#whats-inside) — the catalog of agents, skills, and commands
 - [Install](#install) — prerequisites, register, install, verify
+- [Companion plugins](#companion-plugins) — the rest of the stack `augur` routes between, for a new machine
 - [Update and uninstall](#update-and-uninstall)
 - [Optional: skip permission prompts](#optional-skip-permission-prompts) — hooks for `seal` and `recall`
 - [Global CLAUDE.md rules](#global-claudemd-rules) — the behavioral half of the commit guard
@@ -38,7 +39,6 @@ Response modes — they change how Claude itself answers in the main conversatio
 
 | Skill        | What it does                                                                                                                                                                                                               | Invoke as                                              |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `sage`       | **Senior-engineer mode.** Hyper-concise pair programming: direct answer → code → trade-offs. Zero fluff, exact terminology.                                                                                                | auto by intent, or ask for "sage mode"                 |
 | `go-runes`   | **Go conventions.** Reference for error handling, concurrency, generics, testing, tooling, modules, package layout, API design, performance. Preloaded into the `warden` agent.                                            | auto when working on Go, or ask to "apply go-runes"    |
 | `codex-rest` | **REST API spec.** Drafts a standardized Markdown REST/HTTP API spec — one endpoint, or several sharing a domain/base URL/auth — with parameter and schema tables, examples, and a shared error model.                     | auto by intent, or ask to "draft a REST API spec"      |
 | `codex-grpc` | **gRPC API spec.** Drafts a standardized Markdown gRPC API spec — one RPC, or several sharing a proto package/server/auth — with proto messages, streaming type, `grpcurl` examples, and the gRPC status-code error model. | auto by intent, or ask to "draft a gRPC API spec"      |
@@ -53,6 +53,14 @@ Parameterized prompts invoked with a slash, namespaced by the plugin name.
 | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
 | `seal`   | **Commit.** Stages changes and writes a Conventional Commits message from the diff.                                                                                                                            | **`/grimoire:seal`**   |
 | `recall` | **Standup log.** Reconstructs a copy-pasteable standup log (Done / In progress / Blockers) from git commit history — current repo or a container of repos, per-repo identity, local-midnight day/week windows. | **`/grimoire:recall`** |
+
+### Hooks
+
+Run automatically while the plugin is enabled.
+
+| Hook | What it does | Edit |
+| --- | --- | --- |
+| `augur` | **Skill router.** When installed plugins overlap (superpowers, ponytail, mattpocock/skills, the built-ins), it adds a routing table to every session that names the skill to use for each task, and blocks the skills that table replaces. The block reason names the right skill. It only blocks: it never approves a tool call. A slash command you type always runs. | the table in `hooks/augur.md`, the blocked names in `hooks/augur.sh` |
 
 ## Install
 
@@ -105,7 +113,34 @@ Installed from GitHub, the plugin is **copied into Claude Code's plugin cache** 
 - `/plugin` — opens the plugin manager; `grimoire` should be listed and enabled.
 - `/help` — the commands appear as **`/grimoire:seal`** and **`/grimoire:recall`**.
 - `/agents` — `warden` and `illusionist` are listed (under the `grimoire` plugin).
-- The skills are available — ask for "sage mode" and Claude switches into the terse response style.
+- The skills are available — ask to "write an ADR for X" and Claude drafts it with `edict`.
+- `/hooks` — the `augur` `SessionStart` and `PreToolUse` hooks are listed (from the `grimoire` plugin).
+
+## Companion plugins
+
+`augur` routes between these plugins, so a machine set up like mine has all of them. On a new machine:
+
+```sh
+claude plugin marketplace add obra/superpowers-marketplace
+claude plugin marketplace add DietrichGebert/ponytail
+claude plugin marketplace add quyennguyenvu/grimoire
+claude plugin install superpowers@superpowers-marketplace
+claude plugin install ponytail@ponytail
+claude plugin install gopls-lsp@claude-plugins-official
+claude plugin install mattpocock-skills@claude-plugins-official
+claude plugin install grimoire@grimoire
+```
+
+Then add the hooks from [Optional: skip permission prompts](#optional-skip-permission-prompts), the rules from [Global CLAUDE.md rules](#global-claudemd-rules), and the `PONYTAIL_SUBAGENT_MATCHER` setting from [Optional: keep ponytail out of the non-coding agents](#optional-keep-ponytail-out-of-the-non-coding-agents).
+
+| Plugin | Role | Notes |
+| --- | --- | --- |
+| `superpowers` | Process: brainstorming, plans, TDD, debugging, verification | `augur` blocks `writing-skills` in favor of `skill-creator`. |
+| `ponytail` | Smallest-change mode for every reply | Scope it away from `illusionist` with `PONYTAIL_SUBAGENT_MATCHER`. |
+| `gopls-lsp` | Go language server | Needs `gopls` on `PATH`. |
+| `mattpocock-skills` | Grilling, domain glossary, codebase design, prototypes, handoffs | `augur` blocks `tdd`, `diagnosing-bugs`, `code-review`, `research`, and `writing-for-agents`. Don't run `/implement` or `/implement-spec`: they commit and run tests in parallel subagents, which the commit guard and the Machine resources rule forbid, and `augur` can't stop a command you type. `/setup-matt-pocock-skills` is needed only in repos that use `/to-spec`, `/to-tickets`, or `/triage`. |
+
+If you skip a plugin, delete its rows from `hooks/augur.md` so the routing table doesn't point at skills that aren't installed.
 
 ## Update and uninstall
 
@@ -145,7 +180,7 @@ Then replace `/grimoire-core:commit` with `/grimoire:seal` in your `~/.claude/CL
 | `/grimoire-core:standup` | `/grimoire:recall` |
 | `code-reviewer` agent    | `warden`           |
 | `presenter` agent        | `illusionist`      |
-| `senior-engineer` skill  | `sage`             |
+| `senior-engineer` skill  | removed in 0.5.0   |
 | `go-conventions` skill   | `go-runes`         |
 | `api-spec-rest` skill    | `codex-rest`       |
 | `api-spec-grpc` skill    | `codex-grpc`       |
@@ -324,6 +359,10 @@ grimoire/
 │       ├── commands/
 │       │   ├── recall.md           # standup log from git history
 │       │   └── seal.md             # Conventional Commits
+│       ├── hooks/
+│       │   ├── hooks.json          # wires augur to SessionStart and PreToolUse
+│       │   ├── augur.md            # routing table injected each session
+│       │   └── augur.sh            # blocks the skills the table replaces
 │       └── skills/
 │           ├── codex-grpc/         # gRPC API spec
 │           │   ├── SKILL.md
@@ -352,9 +391,7 @@ grimoire/
 │           │       ├── sequence.md
 │           │       ├── erd.md
 │           │       └── class-uml.md
-│           ├── go-runes/           # Go conventions
-│           │   └── SKILL.md
-│           └── sage/               # senior-engineer mode
+│           └── go-runes/           # Go conventions
 │               └── SKILL.md
 ├── .markdownlint.yaml               # lint policy for every .md in the repo
 ├── CLAUDE.md                        # authoring guidance for Claude Code
