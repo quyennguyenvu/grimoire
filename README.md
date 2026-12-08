@@ -60,7 +60,7 @@ Run automatically while the plugin is enabled.
 
 | Hook | What it does | Edit |
 | --- | --- | --- |
-| `augur` | **Skill router.** When installed plugins overlap (superpowers, ponytail, mattpocock/skills, the built-ins), it adds a routing table to every session that names the skill to use for each task, and blocks the skills that table replaces. The block reason names the right skill. It only blocks: it never approves a tool call. A slash command you type always runs. | the table in `hooks/augur.md`, the blocked names in `hooks/augur.sh` |
+| `augur` | **Skill router.** When installed plugins overlap (superpowers, ponytail, mattpocock/skills, the built-ins), it adds a routing table to every session and every subagent that names the skill to use for each task, and blocks the skills that table replaces. The block reason names the right skill. It only blocks: it never approves a tool call. A slash command you type always runs. | the table in `hooks/augur.md`, the blocked names in `hooks/augur.sh` |
 
 ## Install
 
@@ -114,7 +114,7 @@ Installed from GitHub, the plugin is **copied into Claude Code's plugin cache** 
 - `/help` — the commands appear as **`/grimoire:seal`** and **`/grimoire:recall`**.
 - `/agents` — `warden` and `illusionist` are listed (under the `grimoire` plugin).
 - The skills are available — ask to "write an ADR for X" and Claude drafts it with `edict`.
-- `/hooks` — the `augur` `SessionStart` and `PreToolUse` hooks are listed (from the `grimoire` plugin).
+- `/hooks` — the `augur` `SessionStart`, `SubagentStart`, and `PreToolUse` hooks are listed (from the `grimoire` plugin).
 
 ## Companion plugins
 
@@ -319,6 +319,10 @@ Create `~/.claude/CLAUDE.md` if it doesn't exist, then merge in the sections you
 - **Only the main session changes the contract.** An agent that needs the contract changed stops and reports instead of working around it; the main session updates the contract, then tells every affected agent.
 - **Agents write, the main session verifies.** Service agents never commit and never run builds, tests, or linters (see Machine resources). When they return, verify each service from the main session, one at a time, and send failures back to the agent that owns that service.
 
+## Skill routing
+
+- When more than one skill or agent fits a task, use the one the grimoire augur routing table names. It takes precedence over other plugins' guidance on which skill to use.
+
 ## graphify
 
 - **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge
@@ -360,7 +364,7 @@ grimoire/
 │       │   ├── recall.md           # standup log from git history
 │       │   └── seal.md             # Conventional Commits
 │       ├── hooks/
-│       │   ├── hooks.json          # wires augur to SessionStart and PreToolUse
+│       │   ├── hooks.json          # wires augur to session, subagent, and tool events
 │       │   ├── augur.md            # routing table injected each session
 │       │   └── augur.sh            # blocks the skills the table replaces
 │       └── skills/
