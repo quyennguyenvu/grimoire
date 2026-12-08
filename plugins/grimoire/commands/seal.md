@@ -17,7 +17,7 @@ allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git diff:*), Bash(git c
 
 Write a commit for the changes above following Conventional Commits (`type(scope): subject`, imperative, subject under 72 chars). Keep the message straightforward and precise — plain wording, no filler or hedging.
 
-- If Status reads `not a git repository`, the shell has drifted out of the repo: run `cd "${CLAUDE_PROJECT_DIR}"` as its own Bash call (chaining `cd` with `git` raises a permission prompt), then re-run the four Context commands there and work from that output.
+- If Status reads `not a git repository`, the shell is outside the repo, and `cd` can't fix it: Claude Code keeps a `cd` only inside the session's working folders. Take the repo whose files this conversation changed (ask me if that's unclear), then run every git command in this task as `git -C <repo> ...`: re-run the four Context commands that way, and use it for `git add` and `git commit` too.
 - Infer `type` (feat/fix/refactor/chore/test/docs) and `scope` from the diff. The scope is required: always write `type(scope):`, even when the recent messages omit it. Reuse a scope from the recent messages when one fits; otherwise name the area the diff touches most, or the project name for a repo-wide change.
 - Base the message strictly on the diffs shown above. Describe the change itself — don't research or explain what a changed dependency/library does internally, and don't speculate beyond the diff. Keep it concise to save tokens.
 - If nothing is staged, stage the relevant files first; don't stage unrelated noise.
