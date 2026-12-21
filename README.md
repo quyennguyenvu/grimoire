@@ -58,8 +58,8 @@ Parameterized prompts invoked with a slash, namespaced by the plugin name.
 
 Run automatically while the plugin is enabled.
 
-| Hook | What it does | Edit |
-| --- | --- | --- |
+| Hook    | What it does                                                                                                                                                                                                                                                                                                                                                                               | Edit                                                                 |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
 | `augur` | **Skill router.** When installed plugins overlap (superpowers, ponytail, mattpocock/skills, the built-ins), it adds a routing table to every session and every subagent that names the skill to use for each task, and blocks the skills that table replaces. The block reason names the right skill. It only blocks: it never approves a tool call. A slash command you type always runs. | the table in `hooks/augur.md`, the blocked names in `hooks/augur.sh` |
 
 ## Install
@@ -133,11 +133,11 @@ claude plugin install grimoire@grimoire
 
 Then add the hooks from [Optional: skip permission prompts](#optional-skip-permission-prompts), the rules from [Global CLAUDE.md rules](#global-claudemd-rules), and the `PONYTAIL_SUBAGENT_MATCHER` setting from [Optional: keep ponytail out of the non-coding agents](#optional-keep-ponytail-out-of-the-non-coding-agents).
 
-| Plugin | Role | Notes |
-| --- | --- | --- |
-| `superpowers` | Process: brainstorming, plans, TDD, debugging, verification | `augur` blocks `writing-skills` in favor of `skill-creator`. |
-| `ponytail` | Smallest-change mode for every reply | Scope it away from `illusionist` with `PONYTAIL_SUBAGENT_MATCHER`. |
-| `gopls-lsp` | Go language server | Needs `gopls` on `PATH`. |
+| Plugin              | Role                                                             | Notes                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `superpowers`       | Process: brainstorming, plans, TDD, debugging, verification      | `augur` blocks `writing-skills` in favor of `skill-creator`.                                                                                                                                                                                                                                                                                                                                               |
+| `ponytail`          | Smallest-change mode for every reply                             | Scope it away from `illusionist` with `PONYTAIL_SUBAGENT_MATCHER`.                                                                                                                                                                                                                                                                                                                                         |
+| `gopls-lsp`         | Go language server                                               | Needs `gopls` on `PATH`.                                                                                                                                                                                                                                                                                                                                                                                   |
 | `mattpocock-skills` | Grilling, domain glossary, codebase design, prototypes, handoffs | `augur` blocks `tdd`, `diagnosing-bugs`, `code-review`, `research`, and `writing-for-agents`. Don't run `/implement` or `/implement-spec`: they commit and run tests in parallel subagents, which the commit guard and the Machine resources rule forbid, and `augur` can't stop a command you type. `/setup-matt-pocock-skills` is needed only in repos that use `/to-spec`, `/to-tickets`, or `/triage`. |
 
 If you skip a plugin, delete its rows from `hooks/augur.md` so the routing table doesn't point at skills that aren't installed.
@@ -284,6 +284,7 @@ Create `~/.claude/CLAUDE.md` if it doesn't exist, then merge in the sections you
 ## Tests
 
 - Never delete, skip, or weaken an existing test case to make a change pass. Remove a test only when the business logic it covers has been deliberately removed or changed, and say which requirement made it obsolete. If a test blocks the work and you can't point to that requirement, stop and ask me.
+- Never put realistic-looking secrets in tests or fixtures, in any language: no random-looking keys, tokens, passwords or JWTs, because secret scanners flag them as leaks. Use obviously fake, readable values that still meet any length or format rule, e.g. `test-key-v1-0000` for a 16-byte key.
 
 ## Markdown
 
