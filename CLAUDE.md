@@ -12,6 +12,7 @@ Guidance for Claude Code when working in this repository.
 grimoire/
 ├── .claude-plugin/
 │   └── marketplace.json            # marketplace manifest (lists plugins)
+├── docs/                           # setup, hooks, upgrade, and authoring guides
 └── plugins/
     └── grimoire/
         ├── .claude-plugin/
@@ -35,7 +36,7 @@ All component paths below are relative to the plugin root, `plugins/grimoire/`.
 - **Model field** — use the short alias (`haiku`, `sonnet`, `opus`), never a pinned full ID like `claude-haiku-4-5-20251001`.
 - **Portability** — components are copied into a cache on install and cannot reach outside their own tree. Never hardcode `~/.claude`, absolute paths, or symlink locations; use plugin-relative paths or `${CLAUDE_PLUGIN_ROOT}`.
 - **Manifests** — when adding a plugin, create `plugins/<plugin>/.claude-plugin/plugin.json` (kebab-case `name`, semver `version`) and add an entry to `.claude-plugin/marketplace.json`. Keep both valid JSON.
-- **Keep the README in sync** — when you add or remove an agent/skill/command, update the catalog table and the Layout tree in `README.md`. Remember invocation names are namespaced: a command `foo` is invoked `/grimoire:foo`.
+- **Keep the README in sync** — when you add or remove an agent/skill/command, update the catalog table in `README.md` and the layout tree in `docs/authoring.md`. Setup, hook, and upgrade guides live in `docs/`; keep the README to the catalog, install, and links. Remember invocation names are namespaced: a command `foo` is invoked `/grimoire:foo`.
 
 ## Rules
 

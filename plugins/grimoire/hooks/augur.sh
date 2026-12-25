@@ -1,5 +1,5 @@
 #!/bin/sh
-# Deny-only by design: a plugin must never approve tool calls on the user's behalf (see README).
+# Deny-only by design: a plugin must never approve tool calls on the user's behalf (see docs/permission-hooks.md).
 name=$(jq -r '.tool_input.skill // .tool_input.subagent_type // empty')
 
 case "$name" in
