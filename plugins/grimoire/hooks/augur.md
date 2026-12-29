@@ -6,11 +6,12 @@ Several installed plugins offer skills for the same job. When a task fits more t
 | --- | --- |
 | Debugging a bug, failing test, or slowdown | `superpowers:systematic-debugging` |
 | Test-first feature or bug-fix work | `superpowers:test-driven-development` |
-| Bug-hunting review of a diff or PR | `code-review` (built-in) |
-| Quick quality review of a change | `ponytail:ponytail-review` |
+| Bugs-only review of a diff or PR, to apply fixes or post PR comments | `code-review` (built-in) |
+| Full quality review of a change: bugs, safety, load, tests, excess code | `ponytail:ponytail-review` |
 | Review of Go code in depth | the `grimoire:warden` agent |
 | ADR or design RFC | `grimoire:edict` |
 | Creating or editing a skill | `anthropic-skills:skill-creator` |
+| Editing `CLAUDE.md` or `AGENTS.md` | `mattpocock-skills:writing-for-agents` |
 | Researching a topic across sources | `anthropic-skills:deep-research` |
 
 A PreToolUse hook blocks the skills these replace, and its reason names the one to use. A slash command the user types always runs.

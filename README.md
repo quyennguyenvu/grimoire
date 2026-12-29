@@ -15,6 +15,7 @@ Everything ships as a single plugin, **`grimoire`**, installable straight from G
 | [Permission hooks](docs/permission-hooks.md) | You want `seal` and `recall` to run without prompts, and stray commits blocked |
 | [Global CLAUDE.md rules](docs/claude-md-rules.md) | You want the behavioral half of the commit guard, plus my other global rules |
 | [Upgrading from older versions](docs/upgrading.md) | You installed `grimoire-core` or used the old symlink setup |
+| [Skill routing reasons](docs/skill-routing.md) | You want to know why `augur` picks each skill, or change a route |
 | [Authoring](docs/authoring.md) | You want to add a spell or find your way around the repo |
 
 ## What's inside
