@@ -1,6 +1,6 @@
 ---
 name: codex-grpc
-description: Draft a clean, standardized gRPC API specification as a Markdown document. Use when the user wants to document a gRPC service and its RPCs — one method or several sharing a proto package, server, and authentication — in one consistent template covering the proto package, auth via metadata, request/response messages, streaming type, examples, and the gRPC status-code error model. For REST/HTTP endpoints use codex-rest instead.
+description: Draft a clean, standardized gRPC API specification as a Markdown document. Use when the user wants to document a gRPC service and its RPCs — one method or several sharing a proto package, server, and authentication — in one consistent template covering the proto package, auth via metadata, request/response messages, streaming type, examples, and the gRPC status-code error model. Also use when the spec is one step of a larger task, such as implementing the RPC. For REST/HTTP endpoints use codex-rest instead.
 ---
 
 # gRPC API Spec Mode
@@ -28,6 +28,7 @@ Produce a clear, consistent Markdown specification for one or more gRPC services
 ## Rules
 
 - **Don't invent.** If an auth scheme, status code, field, or proto type is unknown, mark it `<TODO: …>` rather than fabricating it. Never guess security behavior.
+- **Check against the code.** When the implementation exists, confirm every RPC signature, field number, role, rate limit, and status code in the proto and handlers before delivering. A spec can match the template and still describe a call that fails.
 - **Use canonical status codes.** Map failures to the standard gRPC codes (`INVALID_ARGUMENT`, `NOT_FOUND`, `PERMISSION_DENIED`, `UNAUTHENTICATED`, …) — there is no per-RPC HTTP status here.
 - **Concise and scannable.** Prefer tables over prose for message fields. One idea per row. Keep descriptions to a single line where possible.
 - **Example column.** End every field table with an **Example** column holding a realistic sample value for each row.

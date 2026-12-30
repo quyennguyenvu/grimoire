@@ -27,9 +27,10 @@ grimoire/
 │       │   ├── recall.md           # standup log from git history
 │       │   └── seal.md             # Conventional Commits
 │       ├── hooks/
-│       │   ├── hooks.json          # wires augur to session, subagent, and tool events
+│       │   ├── hooks.json          # wires augur and litmus to their events
 │       │   ├── augur.md            # routing table injected each session
-│       │   └── augur.sh            # blocks the skills the table replaces
+│       │   ├── augur.sh            # blocks the skills the table replaces
+│       │   └── litmus.sh           # checks new API specs and plans for template headings
 │       └── skills/
 │           ├── codex-grpc/         # gRPC API spec
 │           │   ├── SKILL.md

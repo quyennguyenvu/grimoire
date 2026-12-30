@@ -1,7 +1,7 @@
 {
   "name": "grimoire",
-  "version": "0.5.1",
-  "description": "A spellbook of opinionated Claude Code personas and utilities: warden (code review) and illusionist (decks and visual reports) subagents; go-runes (Go conventions), codex-rest and codex-grpc (API specs), glyph (architecture diagrams), and edict (decision records) skills; seal (Conventional Commits) and recall (standup log) slash commands; and augur, a hook that routes overlapping skills from other plugins.",
+  "version": "0.6.0",
+  "description": "A spellbook of opinionated Claude Code personas and utilities: warden (code review) and illusionist (decks and visual reports) subagents; go-runes (Go conventions), codex-rest and codex-grpc (API specs), glyph (architecture diagrams), and edict (decision records) skills; seal (Conventional Commits) and recall (standup log) slash commands; and two hooks, augur (routes overlapping skills from other plugins) and litmus (checks that new API specs and plans follow their templates).",
   "author": {
     "name": "quyennguyenvu"
   }

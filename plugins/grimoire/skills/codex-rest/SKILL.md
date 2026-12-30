@@ -1,6 +1,6 @@
 ---
 name: codex-rest
-description: Draft a clean, standardized REST/HTTP API specification as a Markdown document. Use when the user wants to document an HTTP/REST endpoint — or several endpoints that share a domain, base URL, and authentication — in one consistent template covering auth, parameters, request/response schemas, examples, and a shared error model. For gRPC services use codex-grpc instead.
+description: Draft a clean, standardized REST/HTTP API specification as a Markdown document. Use when the user wants to document an HTTP/REST endpoint — or several endpoints that share a domain, base URL, and authentication — in one consistent template covering auth, parameters, request/response schemas, examples, and a shared error model. Also use when the spec is one step of a larger task, such as implementing the endpoint. For gRPC services use codex-grpc instead.
 ---
 
 # REST API Spec Mode
@@ -27,6 +27,7 @@ Produce a clear, consistent Markdown specification for one or more HTTP APIs. Sh
 ## Rules
 
 - **Don't invent.** If an auth scheme, status code, rate limit, or field is unknown, mark it `<TODO: …>` rather than fabricating it. Never guess security behavior.
+- **Check against the code.** When the implementation exists, confirm every path (including router group prefixes), role, rate limit, and error code there before delivering. A spec can match the template and still send the reader to the wrong URL.
 - **Concise and scannable.** Prefer tables over prose for parameters and fields. One idea per row. Keep descriptions to a single line where possible.
 - **Example column.** End every parameter and field table with an **Example** column holding a realistic sample value for each row.
 - **Dotted-path fields.** Name nested response fields by path — `customer.id`, `data[].id`, `pagination.total` — so one flat table conveys structure. Reference a shared enum in the Type column as `enum (name)`.

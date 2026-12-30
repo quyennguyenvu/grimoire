@@ -32,7 +32,7 @@ Then finish the setup:
 
 `augur` also routes to `anthropic-skills:skill-creator` and `anthropic-skills:deep-research`. No plugin above supplies them: they are synced from the skills enabled on the claude.ai account, so sign in with that account and check that both show up in the skill list.
 
-If you skip a plugin, or those two skills are missing, delete the matching rows from `hooks/augur.md` so the routing table doesn't point at skills that aren't installed.
+If you skip a plugin, or those two skills are missing, delete the matching rows from `hooks/augur.md` so the routing table doesn't point at skills that aren't installed. Without `superpowers`, also delete the plans line from the `case` list in `hooks/litmus.sh`.
 
 ## Keep ponytail out of the non-coding agents
 

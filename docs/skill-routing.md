@@ -2,7 +2,7 @@
 
 Why each row in the `augur` routing table points where it does. The table itself is in [augur.md](../plugins/grimoire/hooks/augur.md), and the blocked names are in [augur.sh](../plugins/grimoire/hooks/augur.sh). The reasons live here because `augur.md` is injected into every session and subagent, where each extra line costs tokens.
 
-These reasons come from reading the skills, compared on 2026-12-28 with superpowers 6.1.1, mattpocock-skills 1.3.1, and ponytail 5.3.3. The debugging, test-first, and three review rows were also benched on 2026-12-29: each skill ran once, in a fresh subagent, on a small fixture with planted defects, scored against an answer key written beforehand. One run on a small fixture is weak evidence. No blocked skill beat its replacement and most pairs tied on results, so those routes rest on scope, friction, and cost, not on one skill finding more. The other rows were compared by reading only.
+These reasons come from reading the skills, compared on 2026-12-28 with superpowers 6.1.1, mattpocock-skills 1.3.1, and ponytail 5.3.3. The debugging, test-first, and three review rows were also benched on 2026-12-29: each skill ran once, in a fresh subagent, on a small fixture with planted defects, scored against an answer key written beforehand. One run on a small fixture is weak evidence. No blocked skill beat its replacement and most pairs tied on results, so those routes rest on scope, friction, and cost, not on one skill finding more. The other rows were compared by reading only, except the API spec and plan rows, which have no rival skill and were added on 2026-12-30.
 
 | Task | Use | Instead of | Why | Revisit when |
 | --- | --- | --- | --- | --- |
@@ -12,6 +12,8 @@ These reasons come from reading the skills, compared on 2026-12-28 with superpow
 | Full quality review | `ponytail:ponytail-review` | `mattpocock-skills:code-review` (blocked) | Covers correctness, safety, load, missing tests, and excess code in one pass, with a concrete case for every finding. On the bench it found everything the built-in review found, plus the missing test and the unused abstraction, at a third of the cost. | The built-in review also covers tests and excess code |
 | Go review | `grimoire:warden` | The general reviewers above | The only one tuned for Go, with `go-runes` preloaded. Read-only. Fastest and cheapest reviewer on the bench, with the most Go-specific findings. | Another reviewer gains the same Go depth |
 | ADR or design RFC | `grimoire:edict` | `mattpocock-skills:domain-modeling` (not blocked) | Built for ADRs and RFCs, with a template and examples. In `domain-modeling` they are a side feature, and its glossary work is still useful. | `edict` goes unused |
+| API spec | `grimoire:codex-rest` or `grimoire:codex-grpc` | Writing it without a skill | In a coding task the spec was one step among many, so Claude wrote it in its own layout without loading the skill. | Claude loads the skill without being told |
+| Implementation plan | `superpowers:writing-plans` | Writing it without a skill | Missed in the same way, in the same task. | Claude loads the skill without being told |
 | Creating or editing a skill | `anthropic-skills:skill-creator` | `superpowers:writing-skills` (blocked) | Both test a skill against a run without it. `skill-creator` scripts those runs and the tuning of the description, where `writing-skills` does them by hand. `writing-skills` also wants a description to say only when to use a skill, which contradicts this repo's rule that a description opens with what the component does, and its checklist ends with a commit and push. | The evaluation runs cost more than they catch |
 | Editing `CLAUDE.md` or `AGENTS.md` | `mattpocock-skills:writing-for-agents` | `anthropic-skills:skill-creator` | `skill-creator` only covers skills. `writing-for-agents` covers any document an agent reads. | Claude starts using it for skills, which its description also claims |
 | Research across sources | `anthropic-skills:deep-research` | `mattpocock-skills:research` (blocked) | Compares many sources and writes a full report. `research` is a short brief for one background agent. | Small lookups keep getting sent to it, since it is heavy for a single fact |
@@ -20,8 +22,13 @@ These reasons come from reading the skills, compared on 2026-12-28 with superpow
 
 Every reviewer that was told where the spec lived caught every spec gap, so name the spec in the review request.
 
+## Template check
+
+The API spec and plan rows are only instructions, so [litmus.sh](../plugins/grimoire/hooks/litmus.sh) checks the result. When Claude finishes a turn, it looks for new `.md` files in `docs/api` and `docs/superpowers/plans` of the current repo, and sends Claude back once if one lacks `## Fundamentals` or `## Global Constraints`. It checks headings, not whether the content is right, and it skips files that are already committed.
+
 ## Changing a route
 
 1. Edit the row in `augur.md`.
 2. If the losing skill should be blocked or unblocked, edit the `case` list in `augur.sh`. Never block a skill that the table recommends.
 3. Update the row here, and the companion plugin notes in [New machine setup](new-machine.md#companion-plugins).
+4. If you change the API spec or plan row, or rename the heading `litmus` looks for in a template, edit the `case` list in `litmus.sh`.

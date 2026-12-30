@@ -56,9 +56,10 @@ Parameterized prompts invoked with a slash, namespaced by the plugin name.
 
 Run automatically while the plugin is enabled.
 
-| Hook    | What it does                                                                                                                                                                                                                                                                                                                                                                               | Edit                                                                 |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| `augur` | **Skill router.** When installed plugins overlap (superpowers, ponytail, mattpocock/skills, the built-ins), it adds a routing table to every session and every subagent that names the skill to use for each task, and blocks the skills that table replaces. The block reason names the right skill. It only blocks: it never approves a tool call. A slash command you type always runs. | the table in `hooks/augur.md`, the blocked names in `hooks/augur.sh` |
+| Hook     | What it does                                                                                                                                                                                                                                                                                                                                                                               | Edit                                                                 |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| `augur`  | **Skill router.** When installed plugins overlap (superpowers, ponytail, mattpocock/skills, the built-ins), it adds a routing table to every session and every subagent that names the skill to use for each task, and blocks the skills that table replaces. The block reason names the right skill. It only blocks: it never approves a tool call. A slash command you type always runs. | the table in `hooks/augur.md`, the blocked names in `hooks/augur.sh` |
+| `litmus` | **Template check.** When Claude finishes a turn, looks for new API specs and plans that lack their template's headings and sends Claude back once to rewrite them. Checks structure, not whether the content is right.                                                                                                                                                                     | the `case` list in `hooks/litmus.sh`                                 |
 
 ## Install
 
@@ -112,7 +113,7 @@ Installed from GitHub, the plugin is **copied into Claude Code's plugin cache** 
 - `/help` — the commands appear as **`/grimoire:seal`** and **`/grimoire:recall`**.
 - `/agents` — `warden` and `illusionist` are listed (under the `grimoire` plugin).
 - The skills are available — ask to "write an ADR for X" and Claude drafts it with `edict`.
-- `/hooks` — the `augur` `SessionStart`, `SubagentStart`, and `PreToolUse` hooks are listed (from the `grimoire` plugin).
+- `/hooks` — the `augur` `SessionStart`, `SubagentStart`, and `PreToolUse` hooks and the `litmus` `Stop` hook are listed (from the `grimoire` plugin).
 
 ## Update and uninstall
 

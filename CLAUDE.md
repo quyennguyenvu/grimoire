@@ -19,7 +19,7 @@ grimoire/
         │   └── plugin.json         # plugin manifest (name, version, author)
         ├── agents/                 # subagent definitions (one .md per agent)
         ├── commands/               # slash commands (one .md per command)
-        ├── hooks/                  # hooks.json + scripts (augur skill router)
+        ├── hooks/                  # hooks.json + scripts (augur skill router, litmus template check)
         └── skills/                 # response-mode skills (skills/<name>/SKILL.md)
 ```
 
