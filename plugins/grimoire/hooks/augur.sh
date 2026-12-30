@@ -9,6 +9,7 @@ case "$name" in
   mattpocock-skills:code-review) use="code-review (built-in), ponytail:ponytail-review, or the grimoire:warden agent" ;;
   superpowers:writing-skills | writing-skills) use="anthropic-skills:skill-creator" ;;
   mattpocock-skills:research | research) use="anthropic-skills:deep-research" ;;
+  security-review) use="security-audit" ;;
   *) exit 0 ;;
 esac
 

@@ -9,6 +9,7 @@ Several installed plugins offer skills for the same job. When a task fits more t
 | Bugs-only review of a diff or PR, to apply fixes or post PR comments | `code-review` (built-in) |
 | Full quality review of a change: bugs, safety, load, tests, excess code | `ponytail:ponytail-review` |
 | Review of Go code in depth | the `grimoire:warden` agent |
+| Security review of a change, or a security audit of a whole codebase | `security-audit` |
 | ADR or design RFC | `grimoire:edict` |
 | Writing or updating a REST or gRPC API spec | `grimoire:codex-rest` or `grimoire:codex-grpc` |
 | Writing an implementation plan | `superpowers:writing-plans` |
